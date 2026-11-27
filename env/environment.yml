@@ -1,0 +1,37 @@
+# 主环境：数据处理、标签、训练、评测
+# 创建：mamba env create -f env/environment.yml   （没有 mamba 就用 conda）
+# 然后按 PyTorch 官网说明安装与本机 CUDA 匹配的 torch，再 pip install captum
+# 最后导出锁定版本：conda env export --no-builds > env/environment.lock.yml（提交到仓库）
+name: tadloop
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - lightgbm
+  - matplotlib
+  - zarr
+  - h5py
+  - pyyaml
+  - requests
+  - cooler
+  - cooltools
+  - bioframe
+  - hictk
+  - pybigwig
+  - pyfaidx
+  - meme            # 提供 fimo 和 fasta-get-markov
+  - bedtools
+  - snakemake-minimal
+  - pytest
+  - ruff
+  - jupyterlab
+  - pip
+  - pip:
+      - hicrep      # HiCRep SCC（重复一致性）
+      - coolpuppy   # APA / pileup
